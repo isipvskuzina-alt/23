@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таймер Помодоро</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <h1>🍅 Таймер Помодоро</h1>
+        
+        <!-- Статистика -->
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Циклов</span>
+                <span class="stat-value" id="cycleCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Фокус</span>
+                <span class="stat-value" id="focusTime">0:00</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Отдых</span>
+                <span class="stat-value" id="breakTime">0:00</span>
+            </div>
+        </div>
+
+        <!-- Таймер -->
+        <div class="timer">
+            <div class="timer-circle">
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                <div class="timer-status" id="timerStatus">Работа</div>
+            </div>
+            
+            <div class="timer-controls">
+                <button id="startBtn" class="btn btn-start">▶️ Старт</button>
+                <button id="pauseBtn" class="btn btn-pause" style="display:none;">⏸️ Пауза</button>
+                <button id="resetBtn" class="btn btn-reset">🔄 Сброс</button>
+            </div>
+        </div>
+
+        <!-- Настройки -->
+        <div class="settings">
+            <h2>⚙️ Настройки</h2>
+            <div class="settings-row">
+                <div class="setting">
+                    <label for="workTime">Работа (мин):</label>
+                    <input type="number" id="workTime" value="25" min="1" max="60">
+                </div>
+                <div class="setting">
+                    <label for="breakTimeSetting">Отдых (мин):</label>
+                    <input type="number" id="breakTimeSetting" value="5" min="1" max="30">
+                </div>
+                <div class="setting">
+                    <label for="longBreakTime">Длинный отдых (мин):</label>
+                    <input type="number" id="longBreakTime" value="15" min="1" max="60">
+                </div>
+            </div>
+            <div class="settings-row">
+                <div class="setting">
+                    <label for="cyclesBeforeLongBreak">Циклов до длинного отдыха:</label>
+                    <input type="number" id="cyclesBeforeLongBreak" value="4" min="2" max="10">
+                </div>
+            </div>
+            <button id="applySettingsBtn" class="btn btn-settings">💾 Применить настройки</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

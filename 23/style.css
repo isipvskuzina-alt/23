@@ -1,0 +1,366 @@
+/* ========================================
+   ПЕРЕМЕННЫЕ В CSS (--var-name)
+   ======================================== */
+
+:root {
+    /* ===== ЦВЕТА ===== */
+    --primary: #6c5ce7;
+    --primary-dark: #5a4bd1;
+    --primary-light: #a29bfe;
+    --success: #00b894;
+    --warning: #fdcb6e;
+    --danger: #dc2626;
+    --bg: #f0f2f5;
+    --white: #ffffff;
+    --text: #2d3436;
+    --text-light: #636e72;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 15px;
+    
+    /* ===== РАЗМЕРЫ ===== */
+    --timer-size: 200px;
+    --font-large: 28px;
+    --font-medium: 16px;
+    --font-small: 13px;
+    
+    /* ===== ОТСТУПЫ ===== */
+    --spacing-large: 25px;
+    --spacing-medium: 15px;
+    --spacing-small: 10px;
+    
+    /* ===== АНИМАЦИЯ ===== */
+    --transition: 0.3s ease;
+}
+
+/* ========================================
+   ОБЩИЕ СТИЛИ (с использованием переменных)
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app {
+    max-width: 550px;
+    width: 100%;
+    background: var(--white);
+    padding: var(--spacing-large);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+h1 {
+    text-align: center;
+    color: var(--text);
+    font-size: 28px;
+    margin-bottom: var(--spacing-large);
+}
+
+h2 {
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: var(--spacing-medium);
+}
+
+/* ========================================
+   СТАТИСТИКА
+   ======================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-small);
+    background: var(--bg);
+    padding: var(--spacing-medium);
+    border-radius: 10px;
+    margin-bottom: var(--spacing-large);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: var(--font-small);
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+}
+
+/* ========================================
+   ТАЙМЕР
+   ======================================== */
+
+.timer {
+    text-align: center;
+    margin-bottom: var(--spacing-large);
+}
+
+.timer-circle {
+    display: inline-block;
+    width: var(--timer-size);
+    height: var(--timer-size);
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--spacing-medium);
+    box-shadow: inset 0 4px 15px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.timer-circle::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    opacity: 0.2;
+}
+
+.timer-display {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--transition);
+}
+
+.timer-display.work {
+    color: var(--primary);
+}
+
+.timer-display.break {
+    color: var(--success);
+}
+
+.timer-status {
+    font-size: var(--font-medium);
+    font-weight: 600;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+.timer-status.work {
+    color: var(--primary);
+}
+
+.timer-status.break {
+    color: var(--success);
+}
+
+/* ========================================
+   КНОПКИ
+   ======================================== */
+
+.timer-controls {
+    display: flex;
+    gap: var(--spacing-small);
+    justify-content: center;
+}
+
+.btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: var(--font-medium);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-start {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-start:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn-pause {
+    background: var(--warning);
+    color: var(--text);
+}
+
+.btn-pause:hover {
+    background: #fdcb6e;
+    box-shadow: 0 4px 15px rgba(253, 203, 110, 0.4);
+}
+
+.btn-reset {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.btn-reset:hover {
+    background: #e0e0e0;
+}
+
+.btn-settings {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: var(--white);
+    margin-top: var(--spacing-small);
+}
+
+.btn-settings:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+/* ========================================
+   НАСТРОЙКИ
+   ======================================== */
+
+.settings {
+    background: var(--bg);
+    padding: var(--spacing-medium);
+    border-radius: 10px;
+    margin-top: 5px;
+}
+
+.settings-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--spacing-small);
+    margin-bottom: var(--spacing-small);
+}
+
+.settings-row:last-child {
+    grid-template-columns: 1fr;
+    margin-bottom: 0;
+}
+
+.setting label {
+    display: block;
+    font-size: var(--font-small);
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 3px;
+}
+
+.setting input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 2px solid #dfe6e9;
+    border-radius: 6px;
+    font-size: var(--font-medium);
+    font-family: inherit;
+    transition: border-color var(--transition);
+}
+
+.setting input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* ========================================
+   СОСТОЯНИЯ ТАЙМЕРА
+   ======================================== */
+
+.timer.running .timer-circle::before {
+    border-color: var(--primary);
+    opacity: 0.6;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.timer.break .timer-circle::before {
+    border-color: var(--success);
+    opacity: 0.6;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.timer.paused .timer-circle::before {
+    border-color: var(--warning);
+    opacity: 0.4;
+    animation: none;
+}
+
+/* ========================================
+   АНИМАЦИИ
+   ======================================== */
+
+@keyframes pulse {
+    0% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.05); }
+    100% { opacity: 0.2; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.timer {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+/* ========================================
+   АДАПТИВНОСТЬ
+   ======================================== */
+
+@media (max-width: 500px) {
+    .app {
+        padding: var(--spacing-medium);
+    }
+    
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+    
+    .settings-row {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-small);
+    }
+    
+    .timer-display {
+        font-size: 36px;
+    }
+    
+    :root {
+        --timer-size: 160px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+}
